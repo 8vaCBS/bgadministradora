@@ -7,6 +7,12 @@
       "has": [{ "type": "host", "value": "bgadministradora.vercel.app" }],
       "destination": "https://www.bgadministradora.cl/:path*",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "bgadministradora.cl" }],
+      "destination": "https://www.bgadministradora.cl/:path*",
+      "permanent": true
     }
   ],
   "headers": [
