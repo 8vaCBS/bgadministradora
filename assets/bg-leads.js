@@ -8,6 +8,20 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw3hf_orQjN8Nrap73itwnSsX5NGP0-KHv3Yx8KB3F8PG69WrKDPCA1RS3kvevf089Bwg/exec'; // URL de la app web de Apps Script (termina en /exec)
   if (!ENDPOINT) return;
 
+  // Enlaces a #cotiza-pie: abren el mini formulario y llevan hasta él (también al llegar con #cotiza-pie en la URL).
+  function abrirCotiza() {
+    var pie = document.getElementById('cotiza-pie'), box = document.getElementById('cotiza-box'), btn = document.getElementById('cotiza-abrir');
+    if (!pie) return false;
+    if (box && btn && box.classList.contains('hidden')) btn.click();
+    pie.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#cotiza-pie"]');
+    if (!a || e.defaultPrevented) return;
+    if (abrirCotiza()) e.preventDefault();
+  });
+  window.addEventListener('load', function () { if (location.hash === '#cotiza-pie') setTimeout(abrirCotiza, 300); });
   if (/^\/(admin|tarjeta)(\/|$)/.test(location.pathname)) return;
 
   var SS_ORIGEN = 'bgOrigen', SS_DATOS = 'bgDatosWA';
@@ -58,6 +72,9 @@
     if (f && f.dataset.propiedad && f.dataset.propiedad.indexOf('Consulta general') !== 0) return f.dataset.propiedad;
     return '';
   }
+  var AREAS = { adm: 'Administración de condominios', cor: 'Corretaje (venta o arriendo)' };
+  function areaPorDefecto() { return (propiedadActual() || /^\/(propiedades|vender-mi-departamento)(\/|$)/.test(location.pathname)) ? 'cor' : 'adm'; }
+  function urlLimpia() { return location.origin + location.pathname; }
   function txtSelect(el) {
     var o = el.options && el.options[el.selectedIndex];
     return o ? o.text.split(' (')[0].trim() : el.value;
@@ -89,7 +106,9 @@
     + '.bgw h2{font-size:18px;font-weight:800;margin:0 0 4px}.bgw p{font-size:13px;color:#475569;margin:0 0 16px;line-height:1.45}'
     + '.bgw label{display:block;font-size:12px;font-weight:700;color:#334155;margin:0 0 4px}'
     + '.bgw input{width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;margin:0 0 12px;color:#0f172a;background:#fff}'
-    + '.bgw input:focus{outline:2px solid #C81D25;border-color:transparent}'
+    + '.bgw select{width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;margin:0 0 12px;color:#0f172a;background:#fff}'
+    + '.bgw .bgw-prop{background:#f1f5f9;border-radius:12px;padding:10px 14px;font-size:13px;color:#0f172a;margin:0 0 12px;line-height:1.4}.bgw .bgw-prop b{display:block;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}'
+    + '.bgw input:focus,.bgw select:focus{outline:2px solid #C81D25;border-color:transparent}'
     + '.bgw .bgw-ok{width:100%;border:0;border-radius:12px;background:#059669;color:#fff;font-weight:800;font-size:14px;padding:12px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}'
     + '.bgw .bgw-ok:hover{background:#047857}'
     + '.bgw .bgw-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;color:#94a3b8;cursor:pointer;line-height:1}'
@@ -97,7 +116,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // Texto único: es el mismo que recibe Bárbara en WhatsApp y el que queda en la hoja (columna Mensaje).
-  function textoCon(href, nombre, tel, mail) {
+  function textoCon(href, nombre, tel, mail, area, prop) {
     var t = '';
     try { t = new URL(href, location.href).searchParams.get('text') || ''; } catch (e) {}
     var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
@@ -106,6 +125,8 @@
     else t = 'Hola Bárbara, soy ' + nombre + '.';
     t = t.trim();
     if (!/[.?!]$/.test(t)) t += '.';
+    if (prop) { if (t.indexOf(location.pathname.replace(/\/$/, '')) === -1) t += ' Propiedad: ' + prop + ' (' + urlLimpia() + ').'; }
+    else if (area) t += ' Me interesa: ' + area + '.';
     var datos = [];
     if (tel) datos.push('teléfono ' + tel);
     if (mail) datos.push('correo ' + mail);
@@ -128,7 +149,7 @@
   }
 
   function modal(a) {
-    var href = a.href, base = { link_location: zona(a), page_section: location.pathname };
+    var href = a.href, base = { link_location: zona(a), page_section: location.pathname }, prop = propiedadActual();
     var bg = document.createElement('div');
     bg.className = 'bgw-bg';
     bg.innerHTML = '<div class="bgw" role="dialog" aria-modal="true" aria-labelledby="bgw-t">'
@@ -139,14 +160,16 @@
       + '<label for="bgw-n">Nombre</label><input id="bgw-n" name="nombre" autocomplete="name" required placeholder="Ej: Juan Pérez">'
       + '<label for="bgw-t2">Teléfono</label><input id="bgw-t2" name="telefono" type="tel" autocomplete="tel" required placeholder="+56 9 1234 5678">'
       + '<label for="bgw-e">Correo electrónico</label><input id="bgw-e" name="email" type="email" autocomplete="email" required placeholder="ejemplo@correo.cl">'
+      + (prop ? '<div class="bgw-prop"><b>Propiedad que consultas</b>' + prop.replace(/[<>&"]/g, '') + '</div>' : '')
+      + '<label for="bgw-a">¿Qué necesitas?</label><select id="bgw-a" name="area"><option value="adm">' + AREAS.adm + '</option><option value="cor">' + AREAS.cor + '</option></select>'
       + '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
       + '<small>Usaremos tus datos solo para responder tu consulta.</small>'
       + '<button type="submit" class="bgw-ok"><i class="fa-brands fa-whatsapp"></i> Continuar a WhatsApp</button>'
       + '</form>'
       + '</div>';
     document.body.appendChild(bg);
-    var abiertoEn = Date.now();
     var form = bg.querySelector('form'), n = form.nombre, t = form.telefono, m = form.email;
+    form.area.value = areaPorDefecto();
     setTimeout(function () { n.focus(); }, 50);
     function cerrar() { document.removeEventListener('keydown', esc); bg.remove(); }
     function esc(e) { if (e.key === 'Escape') { cerrar(); track('whatsapp_form_close', base); } }
@@ -163,11 +186,11 @@
       if (digitos.length < 8) return t.focus();
       if (!mailOk) return m.focus();
       if (form.website && form.website.value) { cerrar(); return; } // bot: no se registra ni se abre WhatsApp
-      var rapido = (Date.now() - abiertoEn) < 700; // un humano no completa 3 campos en menos de 0,7 s
       tel = normTel(tel);
-      ss.set(SS_DATOS, { nombre: nom, telefono: tel, email: mail });
-      var texto = textoCon(href, nom, tel, mail);
-      if (!rapido) enviar({ origen: 'WhatsApp', nombre: nom, telefono: tel, email: mail, interes: propiedadActual(), mensaje: texto });
+      var area = prop ? AREAS.cor : AREAS[form.area.value];
+      ss.set(SS_DATOS, { nombre: nom, telefono: tel, email: mail, area: form.area.value });
+      var texto = textoCon(href, nom, tel, mail, area, prop);
+      enviar({ origen: 'WhatsApp', nombre: nom, telefono: tel, email: mail, interes: prop || area, mensaje: texto });
       base.con_datos = 'si'; track('contact_whatsapp', base);
       cerrar(); abrir(a, conNombre(href, texto));
     };
@@ -186,8 +209,9 @@
     var previo = ss.get(SS_DATOS);
     if (previo && previo.nombre && previo.email) { // ya dejó sus datos en esta visita: directo
       var p = { link_location: zona(a), page_section: location.pathname, con_datos: 'previo' };
-      var texto2 = textoCon(a.href, previo.nombre, previo.telefono, previo.email);
-      enviar({ origen: 'WhatsApp', nombre: previo.nombre, telefono: previo.telefono, email: previo.email, interes: propiedadActual(), mensaje: texto2 });
+      var prop2 = propiedadActual(), area2 = prop2 ? AREAS.cor : AREAS[previo.area || areaPorDefecto()];
+      var texto2 = textoCon(a.href, previo.nombre, previo.telefono, previo.email, area2, prop2);
+      enviar({ origen: 'WhatsApp', nombre: previo.nombre, telefono: previo.telefono, email: previo.email, interes: prop2 || area2, mensaje: texto2 });
       track('contact_whatsapp', p);
       abrir(a, conNombre(a.href, texto2));
       return;
