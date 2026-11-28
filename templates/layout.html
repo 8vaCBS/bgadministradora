@@ -81,7 +81,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen pb-16">
+<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen pb-24">
 
     <!-- Top Announcement / Quick Contact Bar -->
     <div class="bg-brand-black text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
@@ -213,9 +213,11 @@
             </div>
         </div>
     </section>
-    <button id="cotiza-flotante" type="button" aria-controls="cotiza-pie" class="fixed bottom-0 inset-x-0 z-50 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base py-4 shadow-2xl focus:outline-none">
-        <i class="fa-brands fa-whatsapp text-xl"></i> Cotizar por WhatsApp
-    </button>
+    <div id="cotiza-barra" class="fixed bottom-0 inset-x-0 z-50 bg-[#141414] px-3 pt-2" style="padding-bottom:max(0.5rem,env(safe-area-inset-bottom))">
+        <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 w-full rounded-full bg-[#63d471] hover:bg-[#52c260] text-[#141414] border-2 border-white font-extrabold uppercase tracking-wider text-base py-4 shadow-lg transition-colors">
+            <i class="fa-brands fa-whatsapp text-2xl"></i> Cotizar por WhatsApp
+        </a>
+    </div>
     <script>
     (function () {
         var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxY_YJgDCwemcaDFe5hT5l0LZI1TEyAgUfL_8lq4NsrBMYavDsgYwER-KT7tMO5Wa4ggw/exec';

@@ -78,7 +78,7 @@
       gtag('config', 'G-GRRLCQ9S8J');
     </script>
 </head>
-<body class="min-h-screen py-0 sm:py-6 px-0 sm:px-4 flex justify-center items-center">
+<body class="min-h-screen py-0 sm:py-6 px-0 sm:px-4 pb-24 flex justify-center items-center">
 
     <!-- Contenedor Principal Estilo Smartphone Card -->
     <main class="w-full max-w-md bg-white sm:rounded-[40px] card-shadow overflow-hidden min-h-screen sm:min-h-0 relative flex flex-col justify-between border border-slate-700/30">
@@ -343,9 +343,11 @@
             </div>
         </div>
     </section>
-    <button id="cotiza-flotante" type="button" aria-controls="cotiza-pie" class="fixed bottom-0 inset-x-0 z-50 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base py-4 shadow-2xl focus:outline-none">
-        <i class="fa-brands fa-whatsapp text-xl"></i> Cotizar por WhatsApp
-    </button>
+    <div class="fixed bottom-0 inset-x-0 z-50 bg-[#141414] px-3 pt-2" style="padding-bottom:max(0.5rem,env(safe-area-inset-bottom))">
+        <button id="cotiza-flotante" type="button" aria-controls="cotiza-pie" class="flex items-center justify-center gap-3 w-full rounded-full bg-[#63d471] hover:bg-[#52c260] text-[#141414] border-2 border-white font-extrabold uppercase tracking-wider text-base py-4 shadow-lg transition-colors">
+            <i class="fa-brands fa-whatsapp text-2xl"></i> Cotizar por WhatsApp
+        </button>
+    </div>
     <script>
     (function () {
         var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxY_YJgDCwemcaDFe5hT5l0LZI1TEyAgUfL_8lq4NsrBMYavDsgYwER-KT7tMO5Wa4ggw/exec';
