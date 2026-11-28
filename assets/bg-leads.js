@@ -8,20 +8,6 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw3hf_orQjN8Nrap73itwnSsX5NGP0-KHv3Yx8KB3F8PG69WrKDPCA1RS3kvevf089Bwg/exec'; // URL de la app web de Apps Script (termina en /exec)
   if (!ENDPOINT) return;
 
-  // Enlaces a #cotiza-pie: abren el mini formulario y llevan hasta él (también al llegar con #cotiza-pie en la URL).
-  function abrirCotiza() {
-    var pie = document.getElementById('cotiza-pie'), box = document.getElementById('cotiza-box'), btn = document.getElementById('cotiza-abrir');
-    if (!pie) return false;
-    if (box && btn && box.classList.contains('hidden')) btn.click();
-    pie.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return true;
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href="#cotiza-pie"]');
-    if (!a || e.defaultPrevented) return;
-    if (abrirCotiza()) e.preventDefault();
-  });
-  window.addEventListener('load', function () { if (location.hash === '#cotiza-pie') setTimeout(abrirCotiza, 300); });
   if (/^\/(admin|tarjeta)(\/|$)/.test(location.pathname)) return;
 
   var SS_ORIGEN = 'bgOrigen', SS_DATOS = 'bgDatosWA';
@@ -80,7 +66,7 @@
   // ---------- 1. formularios ----------
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (!f || f.tagName !== 'FORM' || f.closest('.bgw') || f.id === 'cotiza-form') return;
+    if (!f || f.tagName !== 'FORM' || f.closest('.bgw')) return;
     if (f._honey && f._honey.value) return;
     var d = {
       origen: f.id === 'venta-form' ? 'Formulario vender' : (f.dataset.propiedad ? 'Formulario propiedad' : 'Formulario contacto'),
@@ -153,11 +139,13 @@
       + '<label for="bgw-n">Nombre</label><input id="bgw-n" name="nombre" autocomplete="name" required placeholder="Ej: Juan Pérez">'
       + '<label for="bgw-t2">Teléfono</label><input id="bgw-t2" name="telefono" type="tel" autocomplete="tel" required placeholder="+56 9 1234 5678">'
       + '<label for="bgw-e">Correo electrónico</label><input id="bgw-e" name="email" type="email" autocomplete="email" required placeholder="ejemplo@correo.cl">'
+      + '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
       + '<small>Usaremos tus datos solo para responder tu consulta.</small>'
       + '<button type="submit" class="bgw-ok"><i class="fa-brands fa-whatsapp"></i> Continuar a WhatsApp</button>'
       + '</form>'
       + '</div>';
     document.body.appendChild(bg);
+    var abiertoEn = Date.now();
     var form = bg.querySelector('form'), n = form.nombre, t = form.telefono, m = form.email;
     setTimeout(function () { n.focus(); }, 50);
     function cerrar() { document.removeEventListener('keydown', esc); bg.remove(); }
@@ -174,10 +162,12 @@
       if (nom.length < 2) return n.focus();
       if (digitos.length < 8) return t.focus();
       if (!mailOk) return m.focus();
+      if (form.website && form.website.value) { cerrar(); return; } // bot: no se registra ni se abre WhatsApp
+      var rapido = (Date.now() - abiertoEn) < 700; // un humano no completa 3 campos en menos de 0,7 s
       tel = normTel(tel);
       ss.set(SS_DATOS, { nombre: nom, telefono: tel, email: mail });
       var texto = textoCon(href, nom, tel, mail);
-      enviar({ origen: 'WhatsApp', nombre: nom, telefono: tel, email: mail, interes: propiedadActual(), mensaje: texto });
+      if (!rapido) enviar({ origen: 'WhatsApp', nombre: nom, telefono: tel, email: mail, interes: propiedadActual(), mensaje: texto });
       base.con_datos = 'si'; track('contact_whatsapp', base);
       cerrar(); abrir(a, conNombre(href, texto));
     };
