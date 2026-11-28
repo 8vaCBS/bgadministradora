@@ -87,16 +87,28 @@
     + '.bgw small{display:block;font-size:11px;color:#94a3b8;margin:-4px 0 14px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  function conNombre(href, nombre) {
+  // Texto único: es el mismo que recibe Bárbara en WhatsApp y el que queda en la hoja (columna Mensaje).
+  function textoCon(href, nombre, tel, mail) {
+    var t = '';
+    try { t = new URL(href, location.href).searchParams.get('text') || ''; } catch (e) {}
+    var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+    if (/^Hola Bárbara,?/i.test(t)) t = 'Hola Bárbara, soy ' + nombre + '. ' + cap(t.replace(/^Hola Bárbara,?\s*/i, ''));
+    else if (t) t = 'Soy ' + nombre + '. ' + t;
+    else t = 'Hola Bárbara, soy ' + nombre + '.';
+    t = t.trim();
+    if (!/[.?!]$/.test(t)) t += '.';
+    var datos = [];
+    if (tel) datos.push('teléfono ' + tel);
+    if (mail) datos.push('correo ' + mail);
+    if (datos.length) t += ' Mis datos: ' + datos.join(', ') + '.';
+    return t;
+  }
+  function conNombre(href, texto) {
     try {
-      var u = new URL(href, location.href), t = u.searchParams.get('text') || '';
-      var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
-      if (/^Hola Bárbara,?/i.test(t)) t = 'Hola Bárbara, soy ' + nombre + '. ' + cap(t.replace(/^Hola Bárbara,?\s*/i, ''));
-      else if (t) t = 'Soy ' + nombre + '. ' + t;
-      else t = 'Hola Bárbara, soy ' + nombre + '.';
+      var u = new URL(href, location.href);
       u.searchParams.delete('text');
       var resto = u.searchParams.toString();
-      return u.origin + u.pathname + '?' + (resto ? resto + '&' : '') + 'text=' + encodeURIComponent(t.trim());
+      return u.origin + u.pathname + '?' + (resto ? resto + '&' : '') + 'text=' + encodeURIComponent(texto);
     } catch (e) { return href; }
   }
   function abrir(a, href) {
@@ -140,9 +152,10 @@
       if (digitos.length < 8) return t.focus();
       if (!mailOk) return m.focus();
       ss.set(SS_DATOS, { nombre: nom, telefono: tel, email: mail });
-      enviar({ origen: 'WhatsApp', nombre: nom, telefono: tel, email: mail, interes: propiedadActual(), mensaje: (function () { try { return new URL(href).searchParams.get('text') || ''; } catch (x) { return ''; } })() });
+      var texto = textoCon(href, nom, tel, mail);
+      enviar({ origen: 'WhatsApp', nombre: nom, telefono: tel, email: mail, interes: propiedadActual(), mensaje: texto });
       base.con_datos = 'si'; track('contact_whatsapp', base);
-      cerrar(); abrir(a, conNombre(href, nom));
+      cerrar(); abrir(a, conNombre(href, texto));
     };
     track('whatsapp_form_view', { link_location: base.link_location, page_section: base.page_section });
   }
@@ -159,8 +172,10 @@
     var previo = ss.get(SS_DATOS);
     if (previo && previo.nombre && previo.email) { // ya dejó sus datos en esta visita: directo
       var p = { link_location: zona(a), page_section: location.pathname, con_datos: 'previo' };
+      var texto2 = textoCon(a.href, previo.nombre, previo.telefono, previo.email);
+      enviar({ origen: 'WhatsApp', nombre: previo.nombre, telefono: previo.telefono, email: previo.email, interes: propiedadActual(), mensaje: texto2 });
       track('contact_whatsapp', p);
-      abrir(a, conNombre(a.href, previo.nombre));
+      abrir(a, conNombre(a.href, texto2));
       return;
     }
     modal(a);
