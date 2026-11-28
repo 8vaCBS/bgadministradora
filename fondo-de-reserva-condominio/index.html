@@ -281,12 +281,12 @@
 
 
     <!-- Footer -->
-        <!-- CTA cotización + mini formulario WhatsApp (pie de página, no fijo) -->
+            <!-- Asesoría personalizada: mini formulario WhatsApp + registro en hoja "Contactos" (pie de página) -->
     <section id="cotiza-pie" class="py-14 lg:py-16 bg-slate-50 border-t border-slate-200">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="block text-xs font-bold uppercase tracking-widest text-brand-red mb-2">Cotización sin costo</span>
+            <span class="block text-xs font-bold uppercase tracking-widest text-brand-red mb-2">Asesoría personalizada</span>
             <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">¿Administras un condominio o quieres vender tu propiedad?</h2>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Déjanos tu nombre y WhatsApp. Se abre el chat con tu solicitud lista para responder.</p>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Déjanos tu nombre y WhatsApp. Te respondemos para conversar sobre tu caso, sin compromiso.</p>
             <button id="cotiza-abrir" type="button" aria-expanded="false" aria-controls="cotiza-box" class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all">
                 <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
             </button>
@@ -318,18 +318,49 @@
             </div>
         </div>
     </section>
+    <button id="cotiza-flotante" type="button" aria-controls="cotiza-pie" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105 focus:outline-none">
+        <i class="fa-brands fa-whatsapp text-lg"></i> Cotizar
+    </button>
     <script>
     (function () {
+        var ENDPOINT = ''; // URL de la Web App de Apps Script (ver scripts/apps-script-contactos.gs)
+
+        // Origen de la visita: se guarda en la sesión para registrar fuente, medio, campaña y página de entrada.
+        var p = new URLSearchParams(location.search);
+        try {
+            if (!sessionStorage.getItem('bg_entrada')) {
+                sessionStorage.setItem('bg_entrada', location.pathname + location.search);
+                sessionStorage.setItem('bg_fuente', p.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'directo'));
+                sessionStorage.setItem('bg_medio', p.get('utm_medium') || (document.referrer ? 'referral' : 'directo'));
+                sessionStorage.setItem('bg_campana', p.get('utm_campaign') || '');
+                sessionStorage.setItem('bg_gclid', p.get('gclid') || '');
+            }
+        } catch (e) {}
+        function origen(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+
         var btn = document.getElementById('cotiza-abrir');
         var box = document.getElementById('cotiza-box');
         var form = document.getElementById('cotiza-form');
         var err = document.getElementById('cotiza-error');
+        var flot = document.getElementById('cotiza-flotante');
+        var pie = document.getElementById('cotiza-pie');
         if (!btn || !box || !form) return;
+
+        function abrir() {
+            box.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+        }
         btn.addEventListener('click', function () {
             var abierto = box.classList.toggle('hidden') === false;
             btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
             if (abierto) form.nombre.focus();
         });
+        if (flot) flot.addEventListener('click', function () {
+            abrir();
+            pie.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(function () { form.nombre.focus({ preventScroll: true }); }, 400);
+        });
+
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             var nombre = form.nombre.value.trim();
@@ -338,10 +369,29 @@
             var valido = nombre.length >= 2 && digitos.length === 9 && digitos.charAt(0) === '9';
             if (!valido) { err.classList.remove('hidden'); return; }
             err.classList.add('hidden');
+
             var tipo = form.tipo.value;
             var msg = 'Hola Bárbara, soy ' + nombre + '. Quiero cotizar: ' + tipo + '. Mi WhatsApp: ' + digitos + '.';
-            if (typeof gtag === 'function') gtag('event', 'contact_whatsapp', { location: 'footer_cotiza', servicio: tipo });
+
+            // 1) Abrir WhatsApp de inmediato (dentro del clic, para que el navegador no lo bloquee).
             window.open('https://wa.me/56981749481?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+
+            // 2) Registrar en la hoja "Contactos" (no bloquea al visitante).
+            var payload = {
+                origen: 'WhatsApp', nombre: nombre, telefono: digitos, interes: tipo, mensaje: msg,
+                pagina: location.href, fuente: origen('bg_fuente'), medio: origen('bg_medio'),
+                campana: origen('bg_campana'), pagina_entrada: origen('bg_entrada'), gclid: origen('bg_gclid'),
+                estado: 'Nuevo'
+            };
+            if (ENDPOINT) {
+                fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+                    .catch(function () {});
+            } else if (window.console) {
+                console.warn('Formulario de cotización: falta configurar ENDPOINT.');
+            }
+
+            if (typeof gtag === 'function') gtag('event', 'contact_whatsapp', { location: 'footer_cotiza', servicio: tipo });
         });
     })();
     </script>
@@ -421,15 +471,7 @@
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Button for Instant Mobile UX -->
-    <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20quiero%20vender%20mi%20propiedad" 
-       target="_blank" 
-       rel="noopener"
-       aria-label="Contactar por WhatsApp"
-       class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110 focus:outline-none">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
-    </a>
-
+    
     <script>
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
