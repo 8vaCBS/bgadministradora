@@ -511,7 +511,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen pb-24 md:pb-0">
+<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen pb-20 md:pb-0">
 
     <!-- Top Announcement / Quick Contact Bar -->
     <div class="bg-brand-black text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
@@ -574,9 +574,6 @@
                         Cotizar Ahora
                     </a>
                 </div>
-
-                <!-- Cotizar (móvil) -->
-                <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="lg:hidden ml-auto mr-2 inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold uppercase tracking-[0.12em] text-xs px-4 py-2.5 rounded-full shadow-sm">Cotizar</a>
 
                 <!-- Mobile Menu Button -->
                 <button id="mobile-menu-btn" aria-label="Abrir menú" class="xl:hidden text-slate-700 focus:outline-none p-2 rounded-lg hover:bg-slate-100">
@@ -657,8 +654,8 @@
 
                         <!-- CTA Actions -->
                         <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                            <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex justify-center items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold uppercase tracking-[0.12em] px-8 py-4 rounded-full shadow-lg transition-colors text-sm">
-                                <i class="fa-brands fa-whatsapp text-xl"></i> Cotizar por WhatsApp
+                            <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="hidden md:inline-flex w-full sm:w-auto justify-center items-center gap-3 bg-emerald-700 hover:bg-emerald-800 text-white font-medium uppercase tracking-[0.14em] px-7 py-3 rounded-full shadow-md transition-colors text-[13px]">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Cotizar por WhatsApp
                             </a>
                             <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20requiero%20asesor%C3%ADa%20para%20mi%20condominio" target="_blank" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 font-bold px-6 py-3.5 rounded-xl transition-all text-sm">
                                 <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i> +56 9 8174 9481
@@ -1558,7 +1555,7 @@
             <span class="block text-xs font-bold uppercase tracking-widest text-brand-red mb-2">Asesoría personalizada</span>
             <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">¿Administras un condominio o quieres vender tu propiedad?</h2>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Déjanos tu nombre y WhatsApp. Te respondemos para conversar sobre tu caso, sin compromiso.</p>
-            <button id="cotiza-abrir" type="button" aria-expanded="false" aria-controls="cotiza-box" class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all">
+            <button id="cotiza-abrir" type="button" aria-expanded="false" aria-controls="cotiza-box" class="inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-medium uppercase tracking-[0.14em] text-[13px] px-7 py-3 rounded-full shadow-md transition-all">
                 <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
             </button>
             <div id="cotiza-box" class="hidden mt-6 text-left bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
@@ -1590,9 +1587,9 @@
             </div>
         </div>
     </section>
-    <div id="cotiza-barra" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-slate-950 border-t border-white/10 px-3 pt-2" style="padding-bottom:max(0.5rem,env(safe-area-inset-bottom))">
-        <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 w-full rounded-full bg-emerald-600 hover:bg-emerald-700 text-white ring-1 ring-white/25 font-semibold uppercase tracking-[0.12em] text-sm py-4 shadow-lg transition-colors">
-            <i class="fa-brands fa-whatsapp text-xl"></i> Cotizar por WhatsApp
+    <div id="cotiza-barra" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-slate-950 border-t border-white/10 px-4 pt-2.5" style="padding-bottom:max(0.625rem,env(safe-area-inset-bottom))">
+        <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 w-full rounded-full bg-emerald-600 hover:bg-emerald-700 text-white ring-1 ring-white/20 font-medium uppercase tracking-[0.14em] text-[13px] py-3 shadow-md transition-colors">
+            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar por WhatsApp
         </a>
     </div>
     <script>
