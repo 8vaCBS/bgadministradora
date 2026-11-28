@@ -1509,7 +1509,7 @@
     </main>
 
     <!-- Footer -->
-            <!-- Asesoría personalizada: mini formulario WhatsApp + registro en hoja "Contactos" (pie de página) -->
+                <!-- Asesoría personalizada: mini formulario WhatsApp + registro en hoja "Contactos" (pie de página) -->
     <section id="cotiza-pie" class="py-14 lg:py-16 bg-slate-50 border-t border-slate-200">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span class="block text-xs font-bold uppercase tracking-widest text-brand-red mb-2">Asesoría personalizada</span>
@@ -1522,11 +1522,11 @@
                 <form id="cotiza-form" novalidate class="grid sm:grid-cols-3 gap-4">
                     <label class="block sm:col-span-1">
                         <span class="block text-xs font-bold text-slate-700 mb-1">Nombre *</span>
-                        <input name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
+                        <input name="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Tu nombre" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
                     </label>
                     <label class="block sm:col-span-1">
                         <span class="block text-xs font-bold text-slate-700 mb-1">WhatsApp *</span>
-                        <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="9 1234 5678" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
+                        <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="9 1234 5678" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
                     </label>
                     <label class="block sm:col-span-1">
                         <span class="block text-xs font-bold text-slate-700 mb-1">¿Qué necesitas? *</span>
@@ -1536,6 +1536,7 @@
                             <option value="Otra consulta">Otra consulta</option>
                         </select>
                     </label>
+                    <div class="absolute left-[-9999px] h-0 w-0 overflow-hidden" aria-hidden="true"><label>No completar<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
                     <div class="sm:col-span-3 flex flex-col sm:flex-row sm:items-center gap-3">
                         <button type="submit" class="inline-flex justify-center items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl">
                             <i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp con mi solicitud
@@ -1551,7 +1552,8 @@
     </button>
     <script>
     (function () {
-        var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxY_YJgDCwemcaDFe5hT5l0LZI1TEyAgUfL_8lq4NsrBMYavDsgYwER-KT7tMO5Wa4ggw/exec'; // URL de la Web App de Apps Script (ver scripts/apps-script-contactos.gs)
+        var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxY_YJgDCwemcaDFe5hT5l0LZI1TEyAgUfL_8lq4NsrBMYavDsgYwER-KT7tMO5Wa4ggw/exec';
+        var CLAVE = 'LOWTF_tWFlGVFqHsLRYVovXyaCtHMvJK'; // URL de la Web App de Apps Script (ver scripts/apps-script-contactos.gs)
 
         // Origen de la visita: se guarda en la sesión para registrar fuente, medio, campaña y página de entrada.
         var p = new URLSearchParams(location.search);
@@ -1566,6 +1568,7 @@
         } catch (e) {}
         function origen(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
 
+        var abiertoEn = 0;
         var btn = document.getElementById('cotiza-abrir');
         var box = document.getElementById('cotiza-box');
         var form = document.getElementById('cotiza-form');
@@ -1575,11 +1578,13 @@
         if (!btn || !box || !form) return;
 
         function abrir() {
+            abiertoEn = Date.now();
             box.classList.remove('hidden');
             btn.setAttribute('aria-expanded', 'true');
         }
         btn.addEventListener('click', function () {
             var abierto = box.classList.toggle('hidden') === false;
+            if (abierto) abiertoEn = Date.now();
             btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
             if (abierto) form.nombre.focus();
         });
@@ -1609,7 +1614,7 @@
                 origen: 'WhatsApp', nombre: nombre, telefono: digitos, interes: tipo, mensaje: msg,
                 pagina: location.href, fuente: origen('bg_fuente'), medio: origen('bg_medio'),
                 campana: origen('bg_campana'), pagina_entrada: origen('bg_entrada'), gclid: origen('bg_gclid'),
-                estado: 'Nuevo'
+                estado: 'Nuevo', clave: CLAVE, ts: abiertoEn, website: form.website.value
             };
             if (ENDPOINT) {
                 fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true,
