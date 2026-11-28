@@ -166,9 +166,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 sm:h-24">
                 <!-- Brand Logo -->
-                <a href="/" class="flex items-center space-x-2.5 sm:space-x-3 group py-2">
-                    <img src="https://cdn.shopify.com/s/files/1/0773/9683/6592/files/Diseno_sin_titulo_sin_fondo.png?v=1784933992" 
-                         alt="BG Logo" 
+                <a href="/" aria-label="Inicio BG Administradora" class="flex items-center space-x-2.5 sm:space-x-3 group py-2">
+                    <img src="https://cdn.shopify.com/s/files/1/0773/9683/6592/files/Diseno_sin_titulo_sin_fondo.png?v=1784933992"
+                         alt="BG Logo"
                          class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105 flex-shrink-0">
                     <div class="flex flex-col justify-center leading-tight">
                         <div class="font-heading font-extrabold text-base sm:text-xl tracking-tight flex items-center gap-1">
@@ -179,26 +179,26 @@
                     </div>
                 </a>
 
-                <!-- Desktop Nav Navigation -->
+                <!-- Desktop Nav Navigation (igual a la portada) -->
                 <nav class="hidden xl:flex items-center space-x-6 2xl:space-x-8 font-medium text-sm text-slate-700 whitespace-nowrap">
-                    <a href="/#servicios" class="hover:text-brand-red transition-colors">Servicios</a>
+                    <a href="/" class="hover:text-brand-red transition-colors">Inicio</a>
+                    <a href="/#administracion" aria-current="page" class="text-brand-red font-bold hover:text-brand-darkred transition-colors">Administración</a>
+                    <a href="/#corretaje" class="hover:text-brand-red transition-colors">Corretaje</a>
                     <a href="/#normativa" class="hover:text-brand-red transition-colors">Ley 21.442</a>
-                    <a href="/vender-mi-departamento" aria-current="page" class="transition-colors flex items-center gap-1.5 bg-brand-red text-white px-3 py-1 rounded-full text-xs font-semibold">
-                        <i class="fa-solid fa-house-circle-check"></i> Vender Propiedad
+                    <a href="/#diagnostico" class="hover:text-brand-red transition-colors flex items-center gap-1.5 bg-red-50 text-brand-red px-3 py-1 rounded-full text-xs font-semibold">
+                        <i class="fa-solid fa-clipboard-check"></i> Diagnóstico Gratis
                     </a>
-                    <a href="/#nosotros" class="hover:text-brand-red transition-colors">Nosotros</a>
-                    <a href="/#faq" class="hover:text-brand-red transition-colors">Preguntas</a>
                 </nav>
 
                 <!-- Action Button Desktop -->
                 <div class="hidden lg:flex items-center space-x-3 whitespace-nowrap ml-auto mr-3 xl:ml-0 xl:mr-0">
-                    <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20quiero%20vender%20mi%20propiedad" 
-                       target="_blank" 
-                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5">
-                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+                    <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20para%20mi%20comunidad"
+                       target="_blank"
+                       class="inline-flex items-center justify-center gap-2 h-10 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs px-5 rounded-lg shadow-sm transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm leading-none"></i> WhatsApp
                     </a>
-                    <a href="#formulario-venta" class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5">
-                        Quiero Vender
+                    <a href="#cotiza-pie" class="inline-flex items-center justify-center gap-2 h-10 bg-brand-red hover:bg-brand-darkred text-white font-semibold text-xs px-5 rounded-lg shadow-sm transition-colors">
+                        Cotizar Ahora
                     </a>
                 </div>
 
@@ -211,19 +211,19 @@
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
-            <a href="/#servicios" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Servicios Principales</a>
+            <a href="/" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Inicio</a>
+            <a href="/#administracion" aria-current="page" class="mobile-link block px-3 py-2 rounded-md font-bold text-brand-red bg-red-50">Administración de condominios</a>
+            <a href="/#corretaje" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Corretaje de propiedades</a>
             <a href="/#normativa" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Normativa Ley 21.442</a>
-            <a href="/vender-mi-departamento" aria-current="page" class="mobile-link block px-3 py-2 rounded-md font-medium text-brand-red bg-red-50">Vender mi Propiedad</a>
-            <a href="/propiedades" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Propiedades en Venta</a>
+            <a href="/#diagnostico" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Diagnóstico Ley 21.442</a>
             <a href="/#nosotros" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Quiénes Somos</a>
             <a href="/#faq" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Preguntas Frecuentes</a>
-            <a href="/vender-mi-departamento" class="block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Vender mi Propiedad</a>
             <div class="pt-2 flex flex-col gap-2">
-                <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20quiero%20vender%20mi%20propiedad" target="_blank" class="w-full py-3 bg-emerald-600 text-white font-semibold rounded-xl text-center flex items-center justify-center gap-2 shadow-sm">
+                <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20para%20mi%20comunidad" target="_blank" class="w-full py-3 bg-emerald-600 text-white font-semibold rounded-xl text-center flex items-center justify-center gap-2 shadow-sm">
                     <i class="fa-brands fa-whatsapp text-lg"></i> Hablar por WhatsApp
                 </a>
-                <a href="#formulario-venta" class="mobile-link w-full py-3 bg-brand-red text-white font-semibold rounded-xl text-center shadow-sm">
-                    Quiero Vender mi Propiedad
+                <a href="#cotiza-pie" class="mobile-link w-full py-3 bg-brand-red text-white font-semibold rounded-xl text-center shadow-sm">
+                    Cotizar Ahora
                 </a>
             </div>
         </div>
@@ -238,8 +238,8 @@
                 <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">¿Cuánto cobra una administradora de condominios en Chile?</h1>
                 <p class="text-slate-300 text-base sm:text-lg leading-relaxed mt-5">En Chile no existe un arancel legal fijo para administrar un condominio. El honorario se acuerda entre la administradora y el comité según el tamaño de la comunidad y los servicios incluidos. En BG Administradora no publicamos precios de referencia: cotizamos cada edificio con el mismo alcance, sin costo y sin compromiso.</p>
                 <div class="mt-8 flex flex-col sm:flex-row gap-4">
-                    <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20quiero%20una%20cotizaci%C3%B3n%20para%20mi%20comunidad" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold px-6 py-3 rounded-xl"><i class="fa-brands fa-whatsapp"></i> Pedir cotización sin costo</a>
-                    <a href="/#contacto" class="inline-flex justify-center items-center gap-2 border border-slate-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-slate-800">Ir al formulario de contacto</a>
+                    <a href="#cotiza-pie" class="inline-flex justify-center items-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold px-6 py-3 rounded-xl">Pedir cotización sin costo</a>
+                    <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20quiero%20una%20cotizaci%C3%B3n%20para%20mi%20comunidad" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl"><i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp</a>
                 </div>
             </div>
         </section>
@@ -279,6 +279,23 @@
                     <summary class="font-bold text-slate-900 cursor-pointer">¿Es mejor una administradora con honorario más bajo?</summary>
                     <p class="text-slate-600 mt-3 text-sm leading-relaxed">No necesariamente. Compara el mismo alcance de servicios. Un honorario bajo con visitas limitadas o sin rendición mensual puede costar más en problemas.</p>
                 </details>
+            </div>
+        </section>
+        <section class="py-12 lg:py-16 bg-white border-t border-slate-200">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-heading text-xl font-extrabold text-slate-900 mb-4">Sigue leyendo</h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <a href="/como-elegir-administradora-condominios" class="block rounded-xl border border-slate-200 p-5 hover:border-brand-red transition-colors"><p class="font-bold text-slate-900">¿Cómo elegir una administradora de condominios?</p><p class="text-sm text-slate-600 mt-1">Checklist: inscripción MINVU, rendición mensual, cuenta del condominio y emergencias.</p></a>
+                    <a href="/fondo-de-reserva-condominio" class="block rounded-xl border border-slate-200 p-5 hover:border-brand-red transition-colors"><p class="font-bold text-slate-900">¿Qué es el fondo de reserva de un condominio?</p><p class="text-sm text-slate-600 mt-1">Para qué sirve, qué dice la Ley 21.442 y cómo revisarlo.</p></a>
+                </div>
+                <div class="mt-10 rounded-2xl bg-brand-black text-white p-6 sm:p-8">
+                    <p class="font-heading text-xl font-extrabold">¿Quieres que revisemos tu comunidad?</p>
+                    <p class="text-slate-300 text-sm mt-2">Cuéntanos de tu edificio o condominio y Bárbara te responde por WhatsApp.</p>
+                    <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                        <a href="#cotiza-pie" class="inline-flex justify-center items-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold px-6 py-3 rounded-xl">Cotizar administración</a>
+                        <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20para%20mi%20comunidad" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -438,7 +455,7 @@
                 <div>
                     <p class="font-bold text-white text-xs uppercase tracking-wider mb-3">Navegación</p>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="/#servicios" class="text-slate-300 hover:text-white transition-colors">Servicios Principales</a></li>
+                        <li><a href="/#administracion" class="text-slate-300 hover:text-white transition-colors">Administración de condominios</a></li>
                         <li><a href="/#normativa" class="text-slate-300 hover:text-white transition-colors">Normativa Ley 21.442</a></li>
                         <li><a href="/#diagnostico" class="text-slate-300 hover:text-white transition-colors">Evaluación de Cumplimiento</a></li>
                         <li><a href="/#nosotros" class="text-slate-300 hover:text-white transition-colors">Certificaciones Profesionales</a></li>

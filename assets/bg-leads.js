@@ -7,6 +7,21 @@
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw3hf_orQjN8Nrap73itwnSsX5NGP0-KHv3Yx8KB3F8PG69WrKDPCA1RS3kvevf089Bwg/exec'; // URL de la app web de Apps Script (termina en /exec)
   if (!ENDPOINT) return;
+
+  // Enlaces a #cotiza-pie: abren el mini formulario y llevan hasta él (también al llegar con #cotiza-pie en la URL).
+  function abrirCotiza() {
+    var pie = document.getElementById('cotiza-pie'), box = document.getElementById('cotiza-box'), btn = document.getElementById('cotiza-abrir');
+    if (!pie) return false;
+    if (box && btn && box.classList.contains('hidden')) btn.click();
+    pie.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#cotiza-pie"]');
+    if (!a || e.defaultPrevented) return;
+    if (abrirCotiza()) e.preventDefault();
+  });
+  window.addEventListener('load', function () { if (location.hash === '#cotiza-pie') setTimeout(abrirCotiza, 300); });
   if (/^\/(admin|tarjeta)(\/|$)/.test(location.pathname)) return;
 
   var SS_ORIGEN = 'bgOrigen', SS_DATOS = 'bgDatosWA';
@@ -30,6 +45,12 @@
     });
   })();
 
+  // Teléfono chileno de 9 dígitos -> +569XXXXXXXX (mismo formato en la hoja y en el mensaje de WhatsApp).
+  function normTel(v) {
+    var t = String(v || '').trim(), d = t.replace(/\D/g, '');
+    if (d.length === 11 && d.indexOf('56') === 0) d = d.slice(2);
+    return (d.length === 9 && d.charAt(0) === '9') ? '+56' + d : t;
+  }
   function enviar(datos) {
     var o = ss.get(SS_ORIGEN) || {};
     datos.pagina = location.href.split('#')[0];
@@ -68,6 +89,8 @@
     ['nombre', 'telefono', 'email', 'comuna', 'mensaje', 'unidades'].forEach(function (k) {
       if (f.elements[k]) d[k] = f.elements[k].value;
     });
+    if (d.telefono) d.telefono = normTel(d.telefono);
+    if (!d.mensaje) d.mensaje = 'Solicitud de contacto desde el formulario web (sin mensaje).';
     if (f.elements.tipo) d.tipo = txtSelect(f.elements.tipo);
     if (f.elements.situacion) d.situacion = txtSelect(f.elements.situacion);
     if (f.elements.destino) d.interes = txtSelect(f.elements.destino);
@@ -151,6 +174,7 @@
       if (nom.length < 2) return n.focus();
       if (digitos.length < 8) return t.focus();
       if (!mailOk) return m.focus();
+      tel = normTel(tel);
       ss.set(SS_DATOS, { nombre: nom, telefono: tel, email: mail });
       var texto = textoCon(href, nom, tel, mail);
       enviar({ origen: 'WhatsApp', nombre: nom, telefono: tel, email: mail, interes: propiedadActual(), mensaje: texto });
