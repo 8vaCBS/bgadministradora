@@ -66,7 +66,7 @@
   // ---------- 1. formularios ----------
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (!f || f.tagName !== 'FORM' || f.closest('.bgw')) return;
+    if (!f || f.tagName !== 'FORM' || f.closest('.bgw') || f.id === 'cotiza-form') return;
     if (f._honey && f._honey.value) return;
     var d = {
       origen: f.id === 'venta-form' ? 'Formulario vender' : (f.dataset.propiedad ? 'Formulario propiedad' : 'Formulario contacto'),
