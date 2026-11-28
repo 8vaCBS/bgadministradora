@@ -8,12 +8,58 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw3hf_orQjN8Nrap73itwnSsX5NGP0-KHv3Yx8KB3F8PG69WrKDPCA1RS3kvevf089Bwg/exec'; // URL de la app web de Apps Script (termina en /exec)
   if (!ENDPOINT) return;
 
-  // Enlaces a #cotiza-pie: abren el mini formulario y llevan hasta él (también al llegar con #cotiza-pie en la URL).
+  // Enlaces a #cotiza-pie: abren el mini formulario (nombre, WhatsApp, servicio) como ventana emergente.
+  // Es el mismo formulario del pie (mismas protecciones y mismo registro en la hoja); solo cambia dónde se muestra.
+  var cot = null, cotAnt = null;
+  var cssCot = '.bgm-bg{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}'
+    + '.bgm{background:#fff;border-radius:18px;max-width:400px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;color:#0f172a;max-height:92vh;overflow:auto}'
+    + '.bgm h2{font-size:18px;font-weight:800;margin:0 0 4px}.bgm p.bgm-p{font-size:13px;color:#475569;margin:0 0 16px;line-height:1.45}'
+    + '.bgm-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;color:#94a3b8;cursor:pointer;line-height:1}'
+    + '.bgm .bgm-box{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}'
+    + '.bgm .bgm-box form{display:block!important}.bgm .bgm-box form>*{margin:0 0 12px!important}'
+    + '.bgm .bgm-box form button[type=submit]{width:100%}';
+  function cerrarCotiza() {
+    if (!cot) return;
+    var box = document.getElementById('cotiza-box'), btn = document.getElementById('cotiza-abrir');
+    document.removeEventListener('keydown', escCot);
+    if (box) {
+      box.classList.remove('bgm-box'); box.classList.add('hidden');
+      if (cotAnt && cotAnt.p) cotAnt.p.insertBefore(box, cotAnt.n);
+    }
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    cot.remove(); cot = null;
+  }
+  function escCot(e) { if (e.key === 'Escape') cerrarCotiza(); }
   function abrirCotiza() {
-    var pie = document.getElementById('cotiza-pie'), box = document.getElementById('cotiza-box'), btn = document.getElementById('cotiza-abrir');
-    if (!pie) return false;
-    if (box && btn && box.classList.contains('hidden')) btn.click();
-    pie.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var pie = document.getElementById('cotiza-pie'), box = document.getElementById('cotiza-box'),
+        btn = document.getElementById('cotiza-abrir'), form = document.getElementById('cotiza-form');
+    if (!pie || !box || !btn || !form) return false;
+    if (cot) return true;
+    if (box.classList.contains('hidden')) btn.click(); // abre y marca la hora de apertura (tiempo mínimo anti-bots)
+    if (!document.getElementById('bgm-css')) {
+      var st = document.createElement('style'); st.id = 'bgm-css'; st.textContent = cssCot; document.head.appendChild(st);
+      form.addEventListener('submit', function () { // si el envío fue válido, cierra la ventana
+        setTimeout(function () {
+          var err = document.getElementById('cotiza-error');
+          if (cot && err && err.classList.contains('hidden')) cerrarCotiza();
+        }, 60);
+      });
+    }
+    cotAnt = { p: box.parentNode, n: box.nextSibling };
+    cot = document.createElement('div');
+    cot.className = 'bgm-bg';
+    cot.innerHTML = '<div class="bgm" role="dialog" aria-modal="true" aria-labelledby="bgm-t">'
+      + '<button type="button" class="bgm-x" aria-label="Cerrar">&times;</button>'
+      + '<h2 id="bgm-t">Cotiza por WhatsApp</h2>'
+      + '<p class="bgm-p">Déjanos tu nombre y WhatsApp. Bárbara te responde para conversar sobre tu caso.</p>'
+      + '<div class="bgm-slot"></div></div>';
+    cot.querySelector('.bgm-slot').appendChild(box);
+    box.classList.add('bgm-box');
+    document.body.appendChild(cot);
+    cot.addEventListener('click', function (e) { if (e.target === cot) cerrarCotiza(); });
+    cot.querySelector('.bgm-x').onclick = cerrarCotiza;
+    document.addEventListener('keydown', escCot);
+    setTimeout(function () { try { form.nombre.focus(); } catch (e) {} }, 60);
     return true;
   }
   document.addEventListener('click', function (e) {
