@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administración de condominios y corretaje de propiedades | BG Administradora</title>
+    <title>Administración de condominios | BG Administradora</title>
     <meta name="description" content="BG Administradora: administración profesional de condominios y edificios bajo la Ley 21.442, y corretaje de propiedades para venta de departamentos y casas. Bárbara Gutiérrez.">
     <meta name="keywords" content="administracion de condominios, ley 21.442, administrador de edificios santiago, sello verde SEC, seguro incendio edificio, reglamento de copropiedad, bg administradora">
     <meta name="author" content="BG Administradora Inmobiliaria">
@@ -511,7 +511,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen pb-20 md:pb-0">
 
     <!-- Top Announcement / Quick Contact Bar -->
     <div class="bg-brand-black text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
@@ -539,7 +539,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 sm:h-24">
                 <!-- Brand Logo -->
-                <a href="#" class="flex items-center space-x-2.5 sm:space-x-3 group py-2">
+                <a href="/" aria-label="Inicio BG Administradora" class="flex items-center space-x-2.5 sm:space-x-3 group py-2">
                     <img src="https://cdn.shopify.com/s/files/1/0773/9683/6592/files/Diseno_sin_titulo_sin_fondo.png?v=1784933992" 
                          alt="BG Logo" 
                          class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105 flex-shrink-0">
@@ -554,23 +554,23 @@
 
                 <!-- Desktop Nav Navigation -->
                 <nav class="hidden xl:flex items-center space-x-6 2xl:space-x-8 font-medium text-sm text-slate-700 whitespace-nowrap">
-                    <a href="#servicios" class="hover:text-brand-red transition-colors">Servicios</a>
+                    <a href="/" class="text-brand-red font-bold hover:text-brand-darkred transition-colors">Inicio</a>
+                    <a href="#administracion" class="hover:text-brand-red transition-colors">Administración</a>
+                    <a href="#corretaje" class="hover:text-brand-red transition-colors">Corretaje</a>
                     <a href="#normativa" class="hover:text-brand-red transition-colors">Ley 21.442</a>
                     <a href="#diagnostico" class="hover:text-brand-red transition-colors flex items-center gap-1.5 bg-red-50 text-brand-red px-3 py-1 rounded-full text-xs font-semibold">
                         <i class="fa-solid fa-clipboard-check"></i> Diagnóstico Gratis
                     </a>
-                    <a href="#nosotros" class="hover:text-brand-red transition-colors">Nosotros</a>
-                    <a href="#faq" class="hover:text-brand-red transition-colors">Preguntas</a>
                 </nav>
 
                 <!-- Action Button Desktop -->
                 <div class="hidden lg:flex items-center space-x-3 whitespace-nowrap ml-auto mr-3 xl:ml-0 xl:mr-0">
                     <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20para%20mi%20comunidad" 
                        target="_blank" 
-                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5">
-                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+                       class="inline-flex items-center justify-center gap-2 h-10 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs px-5 rounded-lg shadow-sm transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm leading-none"></i> WhatsApp
                     </a>
-                    <a href="#contacto" class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5">
+                    <a href="#contacto" class="inline-flex items-center justify-center gap-2 h-10 bg-brand-red hover:bg-brand-darkred text-white font-semibold text-xs px-5 rounded-lg shadow-sm transition-colors">
                         Cotizar Ahora
                     </a>
                 </div>
@@ -584,13 +584,13 @@
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
-            <a href="#servicios" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Servicios Principales</a>
+            <a href="/" class="block px-3 py-2 rounded-md font-bold text-brand-red bg-red-50">Inicio</a>
+            <a href="#administracion" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Administración de condominios</a>
+            <a href="#corretaje" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Corretaje de propiedades</a>
             <a href="#normativa" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Normativa Ley 21.442</a>
-            <a href="#diagnostico" class="mobile-link block px-3 py-2 rounded-md font-medium text-brand-red bg-red-50">Diagnóstico Ley 21.442</a>
+            <a href="#diagnostico" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Diagnóstico Ley 21.442</a>
             <a href="#nosotros" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Quiénes Somos</a>
             <a href="#faq" class="mobile-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Preguntas Frecuentes</a>
-            <a href="/vender-mi-departamento" class="block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Vender mi Propiedad</a>
-            <a href="/propiedades" class="block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-slate-50">Propiedades en Venta</a>
             <div class="pt-2 flex flex-col gap-2">
                 <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" class="w-full py-3 bg-emerald-600 text-white font-semibold rounded-xl text-center flex items-center justify-center gap-2 shadow-sm">
                     <i class="fa-brands fa-whatsapp text-lg"></i> Hablar por WhatsApp
@@ -621,7 +621,7 @@
                         </div>
 
                         <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
-                            Administración de condominios y corretaje de propiedades, <span class="text-brand-red block sm:inline">mejoramos tu mañana.</span>
+                            Administración profesional de condominios, <span class="text-brand-red block sm:inline">mejoramos tu mañana.</span>
                         </h1>
 
                         <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
@@ -711,6 +711,32 @@
         </section>
 
         <!-- Interactive Self-Assessment Tool for Committees -->
+        <!-- Selector de servicio: dos caminos claramente separados -->
+        <section id="elige" class="py-12 lg:py-14 bg-white border-b border-slate-200">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <p class="text-center text-xs font-extrabold text-slate-500 uppercase tracking-widest mb-6">Elige tu servicio</p>
+                <div class="grid md:grid-cols-2 gap-5">
+                    <a href="#administracion" class="group flex flex-col justify-between bg-brand-black text-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-all">
+                        <div>
+                            <span class="text-[11px] font-bold text-brand-red uppercase tracking-widest">Servicio 1</span>
+                            <h2 class="font-heading text-xl sm:text-2xl font-extrabold mt-2">Administración de condominios</h2>
+                            <p class="text-slate-300 text-sm mt-2">Gestión operacional, contable y legal de tu edificio, con cumplimiento de la Ley 21.442.</p>
+                        </div>
+                        <span class="mt-6 inline-flex items-center gap-2 text-brand-red font-bold text-sm group-hover:underline">Ver administración <i class="fa-solid fa-arrow-down"></i></span>
+                    </a>
+                    <a href="#corretaje" class="group flex flex-col justify-between bg-white border border-slate-200 text-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all">
+                        <div>
+                            <span class="text-[11px] font-bold text-brand-red uppercase tracking-widest">Servicio 2</span>
+                            <h2 class="font-heading text-xl sm:text-2xl font-extrabold mt-2">Corretaje de propiedades</h2>
+                            <p class="text-slate-600 text-sm mt-2">Venta de departamentos y casas, con el respaldo de quien conoce los edificios por dentro.</p>
+                        </div>
+                        <span class="mt-6 inline-flex items-center gap-2 text-brand-red font-bold text-sm group-hover:underline">Ver corretaje <i class="fa-solid fa-arrow-down"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagnóstico -->
         <section id="diagnostico" class="py-12 bg-white border-b border-slate-200">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
                 <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800 relative overflow-hidden">
@@ -803,12 +829,12 @@
         </section>
 
         <!-- Main Services Section -->
-        <section id="servicios" class="py-16 lg:py-24 bg-slate-50">
+        <section id="administracion" class="py-16 lg:py-24 bg-slate-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="text-xs font-extrabold text-brand-red uppercase tracking-widest bg-red-100 px-3 py-1 rounded-full">Nuestros Servicios</span>
+                    <span class="text-xs font-extrabold text-brand-red uppercase tracking-widest bg-red-100 px-3 py-1 rounded-full">Servicio 1</span>
                     <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">
-                        Gestión Integral para la Tranquilidad de tu Comunidad
+                        Administración de condominios
                     </h2>
                     <p class="text-slate-600 text-sm sm:text-base">
                         Nos encargamos de cada detalle operativo, legal y financiero para que el Comité de Administración y los propietarios vivan con absoluta paz.
@@ -913,17 +939,31 @@
                     </div>
                 </div>
 
-                <!-- Venta de propiedades -->
-                <a href="/vender-mi-departamento" class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 bg-brand-black text-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-all group">
-                    <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
-                        <div class="w-12 h-12 bg-brand-red rounded-xl flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-house-circle-check"></i></div>
-                        <div>
-                            <p class="font-heading font-bold text-lg">¿Quieres vender tu departamento o casa?</p>
-                            <p class="text-slate-300 text-xs sm:text-sm">Venta y corretaje con el respaldo de quien conoce los edificios por dentro.</p>
-                        </div>
-                    </div>
-                    <span class="inline-flex items-center gap-2 bg-brand-red group-hover:bg-brand-darkred text-white font-bold text-xs py-3 px-5 rounded-xl whitespace-nowrap">Ver servicio de venta <i class="fa-solid fa-arrow-right"></i></span>
-                </a>
+            </div>
+        </section>
+
+        <!-- Servicio 2: Corretaje de propiedades -->
+        <section id="corretaje" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-extrabold text-brand-red uppercase tracking-widest bg-red-100 px-3 py-1 rounded-full">Servicio 2</span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Corretaje de propiedades</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">Te acompañamos a vender tu departamento o casa, o a encontrar una propiedad en venta.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <a href="/vender-mi-departamento" class="flex flex-col bg-brand-black text-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-all group">
+                        <div class="w-12 h-12 bg-brand-red rounded-xl flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-house-circle-check"></i></div>
+                        <h3 class="font-heading font-bold text-lg mb-2">Quiero vender mi propiedad</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">Venta y corretaje de departamentos y casas, con seguimiento directo de Bárbara.</p>
+                        <span class="mt-auto inline-flex items-center gap-2 text-brand-red font-bold text-sm group-hover:underline">Ver servicio de venta <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a href="/propiedades" class="flex flex-col bg-white border border-slate-200 text-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all group">
+                        <div class="w-12 h-12 bg-red-50 text-brand-red rounded-xl flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+                        <h3 class="font-heading font-bold text-lg mb-2">Busco una propiedad</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Revisa las propiedades disponibles en venta y coordina una visita.</p>
+                        <span class="mt-auto inline-flex items-center gap-2 text-brand-red font-bold text-sm group-hover:underline">Ver propiedades en venta <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -1515,7 +1555,7 @@
             <span class="block text-xs font-bold uppercase tracking-widest text-brand-red mb-2">Asesoría personalizada</span>
             <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">¿Administras un condominio o quieres vender tu propiedad?</h2>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Déjanos tu nombre y WhatsApp. Te respondemos para conversar sobre tu caso, sin compromiso.</p>
-            <button id="cotiza-abrir" type="button" aria-expanded="false" aria-controls="cotiza-box" class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all">
+            <button id="cotiza-abrir" type="button" aria-expanded="false" aria-controls="cotiza-box" class="inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-medium uppercase tracking-[0.14em] text-[13px] px-7 py-3 rounded-full shadow-md transition-all">
                 <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
             </button>
             <div id="cotiza-box" class="hidden mt-6 text-left bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
@@ -1547,9 +1587,21 @@
             </div>
         </div>
     </section>
-    <button id="cotiza-flotante" type="button" aria-controls="cotiza-pie" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105 focus:outline-none">
-        <i class="fa-brands fa-whatsapp text-lg"></i> Cotizar
-    </button>
+    <div id="cotiza-barra" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-slate-950 border-t border-white/10 px-4 pt-2.5" style="padding-bottom:max(0.625rem,env(safe-area-inset-bottom))">
+        <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 w-full rounded-full bg-emerald-600 hover:bg-emerald-700 text-white ring-1 ring-white/20 font-medium uppercase tracking-[0.14em] text-[13px] py-3 shadow-md transition-colors">
+            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar por WhatsApp
+        </a>
+    </div>
+    <button id="subir" type="button" aria-label="Volver arriba" class="hidden fixed right-4 bottom-20 md:bottom-6 z-40 w-10 h-10 rounded-full bg-slate-900/90 text-white ring-1 ring-white/20 shadow-md items-center justify-center hover:bg-slate-800 transition-colors"><i class="fa-solid fa-arrow-up text-sm"></i></button>
+    <script>
+    (function () {
+        var b = document.getElementById('subir');
+        if (!b) return;
+        function ver() { var on = (window.pageYOffset || document.documentElement.scrollTop) > 600; b.classList.toggle('hidden', !on); b.classList.toggle('flex', on); }
+        window.addEventListener('scroll', ver, { passive: true }); ver();
+        b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    })();
+    </script>
     <script>
     (function () {
         var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxY_YJgDCwemcaDFe5hT5l0LZI1TEyAgUfL_8lq4NsrBMYavDsgYwER-KT7tMO5Wa4ggw/exec';
@@ -1650,7 +1702,8 @@
                 <div>
                     <p class="font-bold text-white text-xs uppercase tracking-wider mb-3">Navegación</p>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="#servicios" class="text-slate-300 hover:text-white transition-colors">Servicios Principales</a></li>
+                        <li><a href="#administracion" class="text-slate-300 hover:text-white transition-colors">Administración de condominios</a></li>
+                        <li><a href="#corretaje" class="text-slate-300 hover:text-white transition-colors">Corretaje de propiedades</a></li>
                         <li><a href="#normativa" class="text-slate-300 hover:text-white transition-colors">Normativa Ley 21.442</a></li>
                         <li><a href="#diagnostico" class="text-slate-300 hover:text-white transition-colors">Evaluación de Cumplimiento</a></li>
                         <li><a href="#nosotros" class="text-slate-300 hover:text-white transition-colors">Certificaciones Profesionales</a></li>

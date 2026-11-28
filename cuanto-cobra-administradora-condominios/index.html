@@ -138,7 +138,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen pb-20 md:pb-0">
 
     <!-- Top Announcement / Quick Contact Bar -->
     <div class="bg-brand-black text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
@@ -291,7 +291,7 @@
             <span class="block text-xs font-bold uppercase tracking-widest text-brand-red mb-2">Asesoría personalizada</span>
             <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">¿Administras un condominio o quieres vender tu propiedad?</h2>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Déjanos tu nombre y WhatsApp. Te respondemos para conversar sobre tu caso, sin compromiso.</p>
-            <button id="cotiza-abrir" type="button" aria-expanded="false" aria-controls="cotiza-box" class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all">
+            <button id="cotiza-abrir" type="button" aria-expanded="false" aria-controls="cotiza-box" class="inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-medium uppercase tracking-[0.14em] text-[13px] px-7 py-3 rounded-full shadow-md transition-all">
                 <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
             </button>
             <div id="cotiza-box" class="hidden mt-6 text-left bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
@@ -323,9 +323,21 @@
             </div>
         </div>
     </section>
-    <button id="cotiza-flotante" type="button" aria-controls="cotiza-pie" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 bg-brand-red hover:bg-brand-darkred text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105 focus:outline-none">
-        <i class="fa-brands fa-whatsapp text-lg"></i> Cotizar
-    </button>
+    <div id="cotiza-barra" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-slate-950 border-t border-white/10 px-4 pt-2.5" style="padding-bottom:max(0.625rem,env(safe-area-inset-bottom))">
+        <a href="https://wa.me/56981749481?text=Hola%20B%C3%A1rbara,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 w-full rounded-full bg-emerald-600 hover:bg-emerald-700 text-white ring-1 ring-white/20 font-medium uppercase tracking-[0.14em] text-[13px] py-3 shadow-md transition-colors">
+            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar por WhatsApp
+        </a>
+    </div>
+    <button id="subir" type="button" aria-label="Volver arriba" class="hidden fixed right-4 bottom-20 md:bottom-6 z-40 w-10 h-10 rounded-full bg-slate-900/90 text-white ring-1 ring-white/20 shadow-md items-center justify-center hover:bg-slate-800 transition-colors"><i class="fa-solid fa-arrow-up text-sm"></i></button>
+    <script>
+    (function () {
+        var b = document.getElementById('subir');
+        if (!b) return;
+        function ver() { var on = (window.pageYOffset || document.documentElement.scrollTop) > 600; b.classList.toggle('hidden', !on); b.classList.toggle('flex', on); }
+        window.addEventListener('scroll', ver, { passive: true }); ver();
+        b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    })();
+    </script>
     <script>
     (function () {
         var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxY_YJgDCwemcaDFe5hT5l0LZI1TEyAgUfL_8lq4NsrBMYavDsgYwER-KT7tMO5Wa4ggw/exec';
