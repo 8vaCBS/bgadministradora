@@ -10,6 +10,29 @@
 
   if (/^\/(admin|tarjeta)(\/|$)/.test(location.pathname)) return;
 
+  // ---------- Píxel de Meta "BG Cotizaciones": solo cuenta como Lead la cotización de administración ----------
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, '1150790164240131'); // no leer campos ni botones del sitio
+  fbq('init', '1150790164240131');
+  fbq('track', 'PageView');
+  var leadEnviado = false;
+  function leadMeta(enviado) { // Lead: una vez por visita. CotizacionEnviada: solo formulario realmente enviado.
+    if (enviado) fbq('trackCustom', 'CotizacionEnviada');
+    try { if (sessionStorage.getItem('bgLeadMeta')) return; sessionStorage.setItem('bgLeadMeta', '1'); } catch (e) { if (leadEnviado) return; }
+    leadEnviado = true; fbq('track', 'Lead');
+  }
+  // Formulario de pie de página: la página avisa 'generate_lead' solo cuando el envío resultó.
+  var trackSitio = window.bgTrack;
+  window.bgTrack = function (n, p) {
+    if (n === 'generate_lead' && p && p.form_area === 'comercial') leadMeta(true);
+    if (trackSitio) trackSitio(n, p);
+  };
+  // Clic en un botón "Cotizar" (los que llevan al formulario del pie), fuera de las páginas de corretaje.
+  window.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a[href$="#contacto"]');
+    if (el && /cotiza/i.test(el.textContent) && !/^\/(propiedades|vender-mi-departamento)(\/|$)/.test(location.pathname)) leadMeta();
+  }, true);
+
   var SS_ORIGEN = 'bgOrigen', SS_DATOS = 'bgDatosWA';
   var ss = {
     get: function (k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } },
@@ -177,6 +200,7 @@
       ss.set(SS_DATOS, { nombre: nom, telefono: tel, email: mail, area: form.area.value });
       var texto = textoCon(href, nom, tel, mail, area, prop);
       enviar({ origen: 'WhatsApp', nombre: nom, telefono: tel, email: mail, interes: prop || area, mensaje: texto });
+      if (area === AREAS.adm) leadMeta(true);
       base.con_datos = 'si'; track('contact_whatsapp', base);
       cerrar(); abrir(a, conNombre(href, texto));
     };
@@ -198,6 +222,7 @@
       var prop2 = propiedadActual(), area2 = prop2 ? AREAS.cor : AREAS[previo.area || areaPorDefecto()];
       var texto2 = textoCon(a.href, previo.nombre, previo.telefono, previo.email, area2, prop2);
       enviar({ origen: 'WhatsApp', nombre: previo.nombre, telefono: previo.telefono, email: previo.email, interes: prop2 || area2, mensaje: texto2 });
+      if (area2 === AREAS.adm) leadMeta(true);
       track('contact_whatsapp', p);
       abrir(a, conNombre(a.href, texto2));
       return;
